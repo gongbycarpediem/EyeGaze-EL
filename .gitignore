@@ -1,0 +1,70 @@
+# Research directories also hold raw recordings, personal calibration, predictions
+# and checkpoints. Allow source files explicitly, even for future runs.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/requirements.txt
+!/*.py
+!/fixation-grid.html
+
+# Local run logs, recovery scripts and machine administration.
+/record_*.py
+/configure_power_shutdown.py
+/power_shutdown_guard.py
+/finalize_outage_*.py
+/finish_time_experiment_*.py
+
+# Event models and previous baselines.
+!/model/
+!/model/*.py
+!/optical_lnn/
+!/optical_lnn/*.py
+!/Eye_gaze_v093_edit/
+!/Eye_gaze_v093_edit/*.py
+!/Eye_gaze_SNN_VGG_edit/
+!/Eye_gaze_SNN_VGG_edit/*.py
+!/snn_vgg_exp/
+!/snn_vgg_exp/*.py
+!/snn_vgg_exp/model/
+!/snn_vgg_exp/model/*.py
+!/rollback_eye_gaze_2/
+!/rollback_eye_gaze_2/*.py
+!/rollback_eye_gaze_2/model/
+!/rollback_eye_gaze_2/model/*.py
+!/research/
+!/research/Eye_gaze_v*/
+!/research/Eye_gaze_v*/*.py
+
+# Simulator code only. Assets are supplied separately.
+!/Eyegaze_data_generator/
+!/Eyegaze_data_generator/src/
+!/Eyegaze_data_generator/src/render/
+!/Eyegaze_data_generator/src/render/analytic_eye.py
+!/Eyegaze_data_generator/src/speck_lab/
+!/Eyegaze_data_generator/src/speck_lab/*.py
+
+# Self-capture experiments. Keep nested archives and generated data private.
+!/self_collected/
+!/self_collected/2026-12-14/
+!/self_collected/2026-12-14/*.py
+!/self_collected/2026-12-14/transfer/
+!/self_collected/2026-12-14/transfer/*.py
+!/self_collected/2026-12-14/ebv_matched/
+!/self_collected/2026-12-14/ebv_matched/*.py
+!/self_collected/2026-12-14/ebv_matched/convergence/
+!/self_collected/2026-12-14/ebv_matched/convergence/*.py
+!/self_collected/2026-12-14/label_timing/
+!/self_collected/2026-12-14/label_timing/*.py
+!/self_collected/2026-12-14/latent_v1/
+!/self_collected/2026-12-14/latent_v1/*.py
+!/self_collected/2026-12-14/latent_v1/reproduce.ps1
+!/self_collected/2026-12-14/latent_v1/capture_ready/
+!/self_collected/2026-12-14/latent_v1/capture_ready/*.py
+!/self_collected/2026-12-14/latent_v1/capture_ready/README.md
+!/self_collected/2026-12-14/latent_v1/capture_ready/metadata.example.json
+
+# The collector's application and reports stay local.
+!/self_collected/2026-12-16/
+!/self_collected/2026-12-16/program_audit_v33/
+!/self_collected/2026-12-16/program_audit_v33/*.py

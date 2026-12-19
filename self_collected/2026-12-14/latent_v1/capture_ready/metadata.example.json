@@ -1,0 +1,26 @@
+{
+  "subject": "P001",
+  "eye": "left",
+  "mount_id": "example-A",
+  "trial_id": "example-001",
+  "sensor_size": [
+    128,
+    128
+  ],
+  "screen_mm": [
+    344.6,
+    215.4
+  ],
+  "screen_px": [
+    2048,
+    1279
+  ],
+  "nominal_view_distance_mm": 500,
+  "eye_origin_mm": null,
+  "camera_intrinsics": null,
+  "eye_to_camera": null,
+  "polarity_map": null,
+  "event_settings": null,
+  "clock": "monotonic_ns + device_us",
+  "stimulus_seed": 42
+}

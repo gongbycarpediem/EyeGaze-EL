@@ -1,0 +1,64 @@
+<div id="ebv-grid-locations">
+  <h3>屏幕中的提示位置 · 1920 × 1080 像素</h3>
+  <div class="viz-row text-small" style="margin-top:.5em">
+    <span><span style="color:var(--viz-series-1)">●</span> 评分用到的 111 点</span>
+    <span>○ 其余 9 个候选点</span>
+    <span><span style="color:var(--viz-series-2)">×</span> 缺失位置</span>
+  </div>
+  <svg class="cursor-interaction" role="img" aria-label="屏幕位置图，左列正中为空缺，点击各点可查看实际命中数。" style="width:100%;display:block"></svg>
+  <div class="tabular-nums" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+ const root=document.getElementById('ebv-grid-locations'), svg=root.querySelector('svg');
+ const [n,h]=[[0,71,71,92,72,0,70,70,95,96,0,71,72,71,72,95,91,71,72,72,95,70,70,71,71,60,71,72,71,71,71,71,70,70,58,71,71,69,94,72,95,70,71,71,71,71,93,69,60,71,70,72,69,70,72,0,72,71,94,60,0,72,72,72,70,0,0,72,70,72,71,70,71,70,69,72,71,70,72,72,72,57,70,72,70,70,70,71,71,79,72,59,71,71,71,59,71,71,71,71,70,69,70,70,69,71,71,72,59,70,0,71,71,72,71,0,70,72,70,71,0],[0,66,71,92,72,0,70,64,78,72,0,71,70,71,72,95,91,71,72,48,70,30,56,71,71,60,71,72,71,71,71,27,47,70,58,71,71,69,70,72,71,70,71,48,64,71,93,69,60,54,46,48,46,70,65,0,68,71,89,60,0,48,72,72,47,0,0,72,70,72,71,70,71,56,69,72,68,70,72,72,72,57,70,72,70,70,70,62,71,78,72,58,71,71,71,59,71,71,71,71,62,69,61,70,69,71,71,72,59,70,0,71,50,71,71,0,70,72,68,71,0]];
+ const ink="var(--foreground)",blue="var(--viz-series-1)",accent="var(--viz-series-2)";
+ let selected=55,mark,S,W,H;
+ const point=i=>[150+162*(i%11),150+78*Math.floor(i/11)];
+ function add(kind,attrs,str){
+   const el=document.createElementNS("http://www.w3.org/2000/svg",kind);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   if(str)el.textContent=str;svg.appendChild(el);return el;
+ }
+ const X=x=>64+x*S,Y=y=>44+y*S;
+ function show(i){
+   selected=i;const [x,y]=point(i);
+   const description=i===55?'无稳定训练帧':n[i]?('选对 '+h[i]+' / '+n[i]+' 帧'):'候选点，无评分帧';
+   root.querySelector('[aria-live]').textContent='('+x+', '+y+') 像素  ·  '+description;
+   mark.setAttribute('cx',X(x));mark.setAttribute('cy',Y(y));
+ }
+ function draw(){
+   W=svg.getBoundingClientRect().width;
+   if(W<100)return;
+   S=(W-73)/1920;H=54+1080*S;
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.replaceChildren();
+   add('rect',{x:X(0),y:Y(0),width:1920*S,height:1080*S,'data-chart-frame':'',stroke:"var(--border)",fill:"none"});
+   function label(x,y,str,a={}){
+     return add('text',{x,y,fill:ink,'font-size':12,'text-anchor':'middle',...a},str)
+   }
+   label(X(960),16,'横坐标（像素）',{'data-axis':'x',class:'axis-title'});
+   label(13,Y(540),'纵坐标（像素）',{'data-axis':'y',class:'axis-title',transform:'rotate(-90 13 '+Y(540)+')'});
+   const xt=W>555?Array.from({length:11},(_,j)=>j):[0,5,10];
+   const yt=78*S>=23?Array.from({length:11},(_,j)=>j):[0,5,10];
+   for(const k of xt)label(X(150+162*k),37,String(150+162*k));
+   for(const k of yt)label(56,Y(150+78*k)+4,String(150+78*k),{'text-anchor':'end'});
+   const size=Math.min(4.5,22*S);
+   for(let i=0;i<121;i++){
+     const [x,y]=point(i),cx=X(x),cy=Y(y);
+     if(i===55){
+       for(const sign of [1,-1])add('line',{x1:cx-size,y1:cy-sign*size,x2:cx+size,y2:cy+sign*size,stroke:accent,'stroke-width':2});
+     }else add('circle',{cx,cy,r:size,fill:n[i]?blue:'none',stroke:n[i]?'none':ink,'stroke-width':1.5});
+   }
+   mark=add('circle',{r:size+Math.min(4,18*S),fill:'none',stroke:ink,'stroke-width':1});
+   const hit=add('rect',{x:X(0),y:Y(0),width:1920*S,height:1080*S,fill:'transparent','data-chart-hit':''});
+   function select(e){
+     const box=svg.getBoundingClientRect();
+     const col=Math.round(((e.clientX-box.left-64)/S-150)/162);
+     const row=Math.round(((e.clientY-box.top-44)/S-150)/78);
+     if(col>=0&&col<=10&&row>=0&&row<=10)show(row*11+col);
+   }
+   hit.onpointermove=select;hit.onpointerdown=select;show(selected);
+ }
+ new ResizeObserver(draw).observe(root);draw();
+})();
+</script>

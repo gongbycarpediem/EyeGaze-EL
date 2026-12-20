@@ -10,6 +10,7 @@
 | --- | --- |
 | 状态估计与训练 | [latent.py](self_collected/2026-12-14/latent_v1/latent.py) · [model.py](self_collected/2026-12-14/latent_v1/model.py) · [train.py](self_collected/2026-12-14/latent_v1/train.py) |
 | 在线推理与个人标定 | [predict.py](self_collected/2026-12-14/latent_v1/predict.py) · [calibrate.py](self_collected/2026-12-14/latent_v1/calibrate.py) |
+| Speck 多尺度 CNN 瞳孔追踪基线 | [模型、训练与评估](self_collected/cnn_baseline/README.md) |
 | EBV 预训练、迁移和样本量对照 | [ebv_matched](self_collected/2026-12-14/ebv_matched) · [transfer](self_collected/2026-12-14/transfer) |
 | 事件流模拟 | [speck_lab](Eyegaze_data_generator/src/speck_lab) · [解析眼球模型](Eyegaze_data_generator/src/render/analytic_eye.py) |
 | 采集接口与质量检查 | [接入示例](self_collected/2026-12-14/latent_v1/capture_ready) · [标签时序](self_collected/2026-12-14/label_timing) · [归档检查](self_collected/2026-12-16/program_audit_v33) |
@@ -17,11 +18,12 @@
 
 ## 无需数据的检查
 
-在 Python 3.11 环境中，从仓库根目录运行下列命令。两项测试使用构造的时间序列和临时文件，分别检查已知延迟的恢复、采集日志的写入与校验。
+在 Python 3.11 环境中，从仓库根目录运行下列命令。测试使用构造的时间序列和临时文件，检查已知延迟的恢复、采集日志的写入与校验，以及 CNN 的预处理、训练与评估。
 
 ```shell
 python -m pip install numpy scipy torch
 python self_collected/2026-12-14/latent_v1/check.py Tests.test_clock_offset_fixture Tests.test_sidecar
+python -m unittest discover -s self_collected/cnn_baseline -v
 ```
 
 如需生成 30 Hz 屏幕刺激计划，运行以下命令。生成的 `plan_30hz.csv` 保存在脚本旁，重复运行会覆盖该计划文件。

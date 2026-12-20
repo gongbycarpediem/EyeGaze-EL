@@ -46,6 +46,10 @@
 
 # Self-capture experiments. Keep nested archives and generated data private.
 !/self_collected/
+!/self_collected/cnn_baseline/
+!/self_collected/cnn_baseline/*.py
+!/self_collected/cnn_baseline/README.md
+!/self_collected/cnn_baseline/requirements.txt
 !/self_collected/2026-12-14/
 !/self_collected/2026-12-14/*.py
 !/self_collected/2026-12-14/transfer/
